@@ -36,17 +36,17 @@ import xyz.crearts.iot.jsonrpc.rpc.JsonRpcDispatcher;
  * jsonrpc:
  *   http:
  *     enabled: true
- *     endpoint: /api/jsonrpc
+ *     endpoint: /rpc
  *     max-batch-size: 50
  * }</pre>
- * 
+ *
  * <h3>Примеры использования:</h3>
- * 
+ *
  * <h4>Единичный запрос:</h4>
  * <pre>{@code
- * POST /api/jsonrpc
+ * POST /rpc
  * Content-Type: application/json
- * 
+ *
  * {
  *   "jsonrpc": "2.0",
  *   "method": "device.getStatus",
@@ -54,30 +54,30 @@ import xyz.crearts.iot.jsonrpc.rpc.JsonRpcDispatcher;
  *   "id": 1
  * }
  * }</pre>
- * 
+ *
  * <h4>Batch запрос:</h4>
  * <pre>{@code
- * POST /api/jsonrpc
+ * POST /rpc
  * Content-Type: application/json
- * 
+ *
  * [
  *   {"jsonrpc": "2.0", "method": "device.getStatus", "params": {"deviceId": "sensor-001"}, "id": 1},
  *   {"jsonrpc": "2.0", "method": "device.getStatus", "params": {"deviceId": "sensor-002"}, "id": 2}
  * ]
  * }</pre>
- * 
+ *
  * <h4>Уведомление (без ответа):</h4>
  * <pre>{@code
- * POST /api/jsonrpc
+ * POST /rpc
  * Content-Type: application/json
- * 
+ *
  * {
  *   "jsonrpc": "2.0",
  *   "method": "device.logEvent",
  *   "params": {"event": "startup", "deviceId": "sensor-001"}
  * }
  * }</pre>
- * 
+ *
  * @author IoT Development Team
  * @version 1.0
  * @since 1.0
@@ -101,7 +101,7 @@ public class JsonRpcHttpController {
 
     /**
      * Конструктор контроллера
-     * 
+     *
      * @param jsonRpcService сервис для обработки JSON-RPC логики
      * @param objectMapper Jackson ObjectMapper для JSON сериализации
      */
@@ -113,17 +113,17 @@ public class JsonRpcHttpController {
 
     /**
      * Обрабатывает JSON-RPC запросы через HTTP POST
-     * 
+     *
      * <p>Метод принимает как единичные запросы, так и batch запросы.
      * Автоматически определяет тип запроса и обрабатывает соответствующим образом.</p>
-     * 
+     *
      * <h4>Поддерживаемые форматы:</h4>
      * <ul>
      *   <li>Единичный запрос: JSON объект с полями jsonrpc, method, params, id</li>
      *   <li>Batch запрос: JSON массив с объектами запросов</li>
      *   <li>Уведомление: JSON объект без поля id</li>
      * </ul>
-     * 
+     *
      * <h4>Коды ответов:</h4>
      * <ul>
      *   <li>200 OK: Успешная обработка запроса</li>
@@ -132,12 +132,12 @@ public class JsonRpcHttpController {
      *   <li>413 Payload Too Large: Превышен максимальный размер batch</li>
      *   <li>500 Internal Server Error: Внутренняя ошибка сервера</li>
      * </ul>
-     * 
+     *
      * @param requestBody JSON строка с запросом или массивом запросов
      * @return ResponseEntity с JSON-RPC ответом или массивом ответов
      */
     @PostMapping(
-        value = "${jsonrpc.http.endpoint:/api/jsonrpc}",
+        value = "${jsonrpc.http.endpoint:/rpc}",
         consumes = MediaType.APPLICATION_JSON_VALUE,
         produces = MediaType.APPLICATION_JSON_VALUE
     )
@@ -169,7 +169,7 @@ public class JsonRpcHttpController {
 
     /**
      * Обрабатывает единичный JSON-RPC запрос
-     * 
+     *
      * @param request JSON объект с запросом
      * @return ResponseEntity с ответом или уведомлением
      */
@@ -188,16 +188,16 @@ public class JsonRpcHttpController {
 
     /**
      * Обрабатывает batch запрос (массив запросов)
-     * 
+     *
      * @param requests массив JSON-RPC запросов
      * @return ResponseEntity с массивом ответов
      */
     private ResponseEntity<JsonNode> handleBatchRequest(ArrayNode requests) {
         // Проверяем размер batch запроса
         if (requests.size() > maxBatchSize) {
-            logger.warn("Batch request size {} exceeds maximum allowed size {}", 
+            logger.warn("Batch request size {} exceeds maximum allowed size {}",
                        requests.size(), maxBatchSize);
-            return createErrorResponse(null, -32600, 
+            return createErrorResponse(null, -32600,
                 "Batch request size exceeds maximum allowed: " + maxBatchSize);
         }
 
@@ -234,7 +234,7 @@ public class JsonRpcHttpController {
 
     /**
      * Создает HTTP ответ с ошибкой
-     * 
+     *
      * @param id идентификатор запроса
      * @param code код ошибки JSON-RPC
      * @param message сообщение об ошибке
@@ -256,7 +256,7 @@ public class JsonRpcHttpController {
 
     /**
      * Создает объект ошибки JSON-RPC
-     * 
+     *
      * @param id идентификатор запроса
      * @param code код ошибки
      * @param message сообщение об ошибке
@@ -278,11 +278,11 @@ public class JsonRpcHttpController {
 
     /**
      * Обработчик для методов OPTIONS (CORS preflight)
-     * 
+     *
      * @return ResponseEntity с заголовками CORS
      */
     @RequestMapping(
-        value = "${jsonrpc.http.endpoint:/api/jsonrpc}",
+        value = "${jsonrpc.http.endpoint:/rpc}",
         method = RequestMethod.OPTIONS
     )
     public ResponseEntity<Void> handleOptions() {

@@ -1,121 +1,58 @@
 # IoT JSON-RPC Starter
 
-A Spring Boot starter that provides JSON-RPC 2.0 protocol support for IoT applications. This library simplifies the implementation of JSON-RPC endpoints in Spring-based IoT applications with both HTTP and WebSocket support.
+Spring Boot starter that provides JSON-RPC 2.0 protocol support for IoT applications.
 
-## Table of Contents
-- [Overview](#overview)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-  - [Basic Setup](#basic-setup)
-  - [Creating JSON-RPC Methods](#creating-json-rpc-methods)
-  - [Request and Response Format](#request-and-response-format)
-  - [Error Handling](#error-handling)
-- [Examples](#examples)
-  - [Service Example](#service-example)
-  - [Client Examples](#client-examples)
-  - [Complex Parameters](#complex-parameters)
-  - [Notifications](#notifications)
-- [Configuration](#configuration)
-- [Advanced Usage](#advanced-usage)
-- [License](#license)
+## Documentation Languages / Документация на разных языках
 
-## Overview
+- [English Documentation](README_en.md) - English version of the documentation
+- [Документация на русском языке](README_ru.md) - Русская версия документации
 
-IoT JSON-RPC Starter provides a simple way to implement JSON-RPC 2.0 protocol in your Spring Boot IoT applications. JSON-RPC is a lightweight remote procedure call protocol that uses JSON for data encoding, making it ideal for IoT systems where bandwidth and processing power might be limited.
+## Overview / Обзор
 
-## Features
+This library simplifies the implementation of JSON-RPC endpoints in Spring-based IoT applications with both HTTP and WebSocket support. 
 
-- Full JSON-RPC 2.0 specification support
-- Automatic method registration and dispatching
-- WebSocket transport support
-- HTTP endpoint support
-- Annotation-based RPC method declaration
-- Automatic parameter conversion
-- Spring Boot auto-configuration
-- Support for batch requests
-- Notification support (requests without response)
+Эта библиотека упрощает реализацию конечных точек JSON-RPC в IoT-приложениях на основе Spring с поддержкой как HTTP, так и WebSocket.
 
-## Installation
+## Features / Возможности
 
-Add the dependency to your Maven project:
-  - [Creating JSON-RPC Methods](#creating-json-rpc-methods)
-  - [Request and Response Format](#request-and-response-format)
-  - [Error Handling](#error-handling)
-- [Examples](#examples)
-  - [Complete Service Example](#complete-service-example)
-  - [HTTP Client Example](#http-client-example)
-  - [WebSocket Client Example](#websocket-client-example)
-  - [Complex Parameters Handling](#complex-parameters-handling)
-  - [Notification Handling](#notification-handling)
-- [Configuration](#configuration)
-- [Advanced Usage](#advanced-usage)
-- [License](#license)
+- Full JSON-RPC 2.0 specification support / Полная поддержка спецификации JSON-RPC 2.0
+- Automatic method registration and dispatching / Автоматическая регистрация и диспетчеризация методов
+- WebSocket transport support / Поддержка транспорта WebSocket
+- HTTP endpoint support / Поддержка HTTP endpoint'ов
+- Annotation-based RPC method declaration / Объявление RPC-методов на основе аннотаций
+- Automatic parameter conversion / Автоматическое преобразование параметров
+- Spring Boot auto-configuration / Автоконфигурация Spring Boot
 
-## Overview
+## Quick Start / Быстрый старт
 
-IoT JSON-RPC Starter provides a simple way to implement JSON-RPC 2.0 protocol in your Spring Boot IoT applications. JSON-RPC is a lightweight remote procedure call protocol that uses JSON for data encoding, making it ideal for IoT systems where bandwidth and processing power might be limited.
+### Installation / Установка
 
-## Features
+Add the dependency to your Maven project / Добавьте зависимость в ваш Maven проект:
 
-- Full JSON-RPC 2.0 specification support
-- Automatic method registration and dispatching
-- WebSocket transport support
-- HTTP endpoint support
-- Annotation-based RPC method declaration
-- Automatic parameter conversion
-- Spring Boot auto-configuration
-- Support for batch requests
-- Notification support (requests without response)
+```xml
+<dependency>
+    <groupId>xyz.crearts.iot</groupId>
+    <artifactId>iot-json-rpc-starter</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+</dependency>
+```
 
-## Installation
+### Configuration / Конфигурация
 
-Add the dependency to your Maven project:
-  - [Creating JSON-RPC Methods](#creating-json-rpc-methods)
-  - [Request and Response Format](#request-and-response-format)
-  - [Error Handling](#error-handling)
-- [Configuration](#configuration)
-- [Advanced Usage](#advanced-usage)
-- [License](#license)
+Configure endpoints in your `application.yml` / Настройте endpoint'ы в вашем `application.yml`:
 
-## Overview
+```yaml
+jsonrpc:
+  websocket:
+    enabled: true
+    endpoint: /ws-rpc
+  http:
+    enabled: true
+    endpoint: /rpc
+```
 
-IoT JSON-RPC Starter provides a simple way to implement JSON-RPC 2.0 protocol in your Spring Boot IoT applications. JSON-RPC is a lightweight remote procedure call protocol that uses JSON for data encoding, making it ideal for IoT systems where bandwidth and processing power might be limited.
+## License / Лицензия
 
-## Features
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-- Full JSON-RPC 2.0 specification support
-- Automatic method registration and dispatching
-- WebSocket transport support
-- HTTP endpoint support
-- Annotation-based RPC method declaration
-- Automatic parameter conversion
-- Spring Boot auto-configuration
-
-## Installation
-
-Add the dependency to your Maven project:
-  - [Creating JSON-RPC Methods](#creating-json-rpc-methods)
-  - [Request and Response Format](#request-and-response-format)
-  - [Error Handling](#error-handling)
-- [Configuration](#configuration)
-- [Advanced Usage](#advanced-usage)
-- [License](#license)
-
-## Overview
-
-IoT JSON-RPC Starter provides a simple way to implement JSON-RPC 2.0 protocol in your Spring Boot IoT applications. JSON-RPC is a lightweight remote procedure call protocol that uses JSON for data encoding, making it ideal for IoT systems where bandwidth and processing power might be limited.
-
-## Features
-
-- Full JSON-RPC 2.0 specification support
-- Automatic method registration and dispatching
-- WebSocket transport support
-- HTTP endpoint support
-- Annotation-based RPC method declaration
-- Automatic parameter conversion
-- Spring Boot auto-configuration
-
-## Installation
-
-Add the dependency to your Maven project:
+Этот проект лицензирован по лицензии MIT - смотрите файл [LICENSE](LICENSE) для получения подробной информации.

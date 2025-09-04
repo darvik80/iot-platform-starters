@@ -29,19 +29,19 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
  * jsonrpc:
  *   websocket:
  *     enabled: true                    # Включить/выключить WebSocket поддержку
- *     endpoint: /jsonrpc              # Основной эндпоинт
+ *     endpoint: /ws-rpc              # Основной эндпоинт
  *     allowed-origins:                # CORS настройки
  *       - http://localhost:3000
  *       - https://mydomain.com
  *     buffer-size: 8192               # Размер буфера сообщений
  *     max-text-message-size: 65536    # Максимальный размер текстового сообщения
  * }</pre>
- * 
+ *
  * <h3>Пример использования с JavaScript клиентом:</h3>
  * <pre>{@code
  * // Подключение к WebSocket
- * const ws = new WebSocket('ws://localhost:8080/jsonrpc');
- * 
+ * const ws = new WebSocket('ws://localhost:8080/ws-rpc');
+ *
  * // Отправка JSON-RPC запроса
  * const request = {
  *   jsonrpc: "2.0",
@@ -50,14 +50,14 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
  *   id: 1
  * };
  * ws.send(JSON.stringify(request));
- * 
+ *
  * // Обработка ответа
  * ws.onmessage = (event) => {
  *   const response = JSON.parse(event.data);
  *   console.log('Response:', response);
  * };
  * }</pre>
- * 
+ *
  * <h3>Безопасность:</h3>
  * <p>В production окружении обязательно настройте:</p>
  * <ul>
@@ -66,7 +66,7 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
  *   <li>Аутентификацию и авторизацию</li>
  *   <li>Ограничения по размеру сообщений</li>
  * </ul>
- * 
+ *
  * @author IoT Development Team
  * @version 1.0
  * @since 1.0
@@ -85,9 +85,9 @@ public class JsonRpcWebSocketConfig implements WebSocketConfigurer {
 
     /**
      * Основной эндпоинт для JSON-RPC WebSocket соединений
-     * По умолчанию: /jsonrpc
+     * По умолчанию: /ws-rpc
      */
-    @Value("${jsonrpc.websocket.endpoint:/jsonrpc}")
+    @Value("${jsonrpc.websocket.endpoint:/ws-rpc}")
     private String jsonRpcEndpoint;
 
     /**
@@ -99,31 +99,31 @@ public class JsonRpcWebSocketConfig implements WebSocketConfigurer {
 
     /**
      * Регистрирует WebSocket обработчики для JSON-RPC соединений
-     * 
+     *
      * <p>Метод настраивает маршрутизацию WebSocket соединений и применяет
      * политику CORS для обеспечения безопасности.</p>
-     * 
+     *
      * <h4>Настраиваемые эндпоинты:</h4>
      * <ul>
-     *   <li><code>/jsonrpc</code> - основной эндпоинт для JSON-RPC</li>
-     *   <li><code>/jsonrpc/v1</code> - версионированный эндпоинт (опционально)</li>
+     *   <li><code>/ws-rpc</code> - основной эндпоинт для JSON-RPC</li>
+     *   <li><code>/ws-rpc/v1</code> - версионированный эндпоинт (опционально)</li>
      *   <li><code>/api/ws</code> - альтернативный эндпоинт (опционально)</li>
      * </ul>
-     * 
+     *
      * <h4>CORS конфигурация:</h4>
      * <p>Для production окружения рекомендуется указать конкретные домены:</p>
      * <pre>{@code
      * .setAllowedOrigins("https://myapp.com", "https://admin.myapp.com")
      * }</pre>
-     * 
+     *
      * <h4>Дополнительные настройки:</h4>
      * <pre>{@code
-     * registry.addHandler(handler, "/jsonrpc")
+     * registry.addHandler(handler, "/ws-rpc")
      *         .setAllowedOrigins("https://mydomain.com")
      *         .withSockJS()  // Включить SockJS fallback
      *         .setClientLibraryUrl("//cdn.sockjs.org/sockjs-1.0.0.min.js");
      * }</pre>
-     * 
+     *
      * @param registry реестр для регистрации WebSocket обработчиков
      * @throws IllegalArgumentException если обработчик не найден
      */
@@ -137,7 +137,7 @@ public class JsonRpcWebSocketConfig implements WebSocketConfigurer {
         // Раскомментируйте при необходимости:
 
         // Версионированный эндпоинт для обратной совместимости
-        // registry.addHandler(jsonRpcWebSocketHandler, "/jsonrpc/v1")
+        // registry.addHandler(jsonRpcWebSocketHandler, "/ws-rpc/v1")
         //         .setAllowedOrigins(allowedOrigins);
 
         // Альтернативный путь для REST-like архитектуры
@@ -145,7 +145,7 @@ public class JsonRpcWebSocketConfig implements WebSocketConfigurer {
         //         .setAllowedOrigins(allowedOrigins);
 
         // С поддержкой SockJS для браузеров без нативной поддержки WebSocket
-        // registry.addHandler(jsonRpcWebSocketHandler, "/jsonrpc")
+        // registry.addHandler(jsonRpcWebSocketHandler, "/ws-rpc")
         //         .setAllowedOrigins(allowedOrigins)
         //         .withSockJS()
         //         .setClientLibraryUrl("//cdn.sockjs.org/sockjs-1.0.0.min.js");
