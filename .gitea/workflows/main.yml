@@ -34,6 +34,9 @@ jobs:
       - name: build with maven
         run: ./mvnw clean install
 
+      - name: deploy with maven
+        run: ./mvnw deploy
+
       - name: upload result
         uses: actions/upload-artifact@v3
         with:
