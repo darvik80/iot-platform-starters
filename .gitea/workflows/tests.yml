@@ -35,4 +35,4 @@ jobs:
           reporter: java-junit       # Format of test results
 
       - name: Adding markdown
-        run: echo $GITHUB_STEP_SUMMARY
+        run: cat $GITHUB_STEP_SUMMARY
