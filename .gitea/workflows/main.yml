@@ -17,10 +17,10 @@ jobs:
           java-version: '21'
           distribution: 'adopt'
 
-      - name: Run tests
-        run: mvn test
+      - name: run tests
+        run: ./mvnw test
 
-      - name: Build with Maven
-        run: mvn clean install
+      - name: build with maven
+        run: ./mvnw clean install
 
 
