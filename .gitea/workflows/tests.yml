@@ -25,17 +25,11 @@ jobs:
         with:
           commit: ${{github.event.workflow_run.head_sha}}
           report_paths: "**/target/surefire-reports/*.xml"
-          skip_annotations: true
           token: ${{ secrets.MAVEN_ACCESS_TOKEN }}
-      - name: Test Report
-        uses: dorny/test-reporter@v2
-        with:
-          name: JEST Tests            # Name of the check run which will be created
-          path: reports/jest-*.xml    # Path to test results
-          reporter: jest-junit        # Format of test results
-      - name: Test Report
+
+      - name: JUnit Report
         uses: dorny/test-reporter@v2
         with:
           name: JUNIT Tests            # Name of the check run which will be created
-          path: reports/jest-*.xml    # Path to test results
+          path: "**/target/surefire-reports/*.xml"    # Path to test results
           reporter: java-junit       # Format of test results
