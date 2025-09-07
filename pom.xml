@@ -11,7 +11,7 @@
     <packaging>pom</packaging>
     <groupId>xyz.crearts.iot</groupId>
     <artifactId>iot-platform-starters</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <name>iot-platform-starters</name>
     <description>iot-platform-starters</description>
 

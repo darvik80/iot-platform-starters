@@ -6,13 +6,13 @@
     <parent>
         <groupId>xyz.crearts.iot</groupId>
         <artifactId>iot-platform-starters</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <packaging>jar</packaging>
 
     <artifactId>iot-json-rpc-starter</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <name>iot-json-rpc-starter</name>
     <description>iot-json-rpc-starter</description>
     <dependencies>
