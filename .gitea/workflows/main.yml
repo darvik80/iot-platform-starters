@@ -2,23 +2,6 @@ name: main-action-test
 on: [push]
 
 jobs:
-  build-java:
-    steps:
-      - name: checkout code
-        uses: actions/checkout@v4
-
-      - name: setup java
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'adopt'
-
-      - name: build with maven
-        run: ./mvnw clean install -Dmaven.test.skip=true
-
-      - name: deploy with maven
-        run: ./mvnw deploy
-
   run-tests:
     needs: prepare
     permissions:
@@ -44,3 +27,26 @@ jobs:
         with:
           commit: ${{github.event.workflow_run.head_sha}}
           report_paths: "**/target/surefire-reports/*.xml"
+
+  build-java:
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      - name: setup java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'adopt'
+
+      - name: build with maven
+        run: ./mvnw clean install -Dmaven.test.skip=true
+
+      - name: configure maven settings
+        run: |
+          mkdir -p ~/.m2
+          echo "<settings><servers><server><id>gitea</id><username>${{ github.actor }}</username><password>${{ secrets.GITEA_TOKEN }}</password></server></servers></settings>" > ~/.m2/settings.xml
+
+      - name: deploy with maven
+        run: ./mvnw deploy
+
