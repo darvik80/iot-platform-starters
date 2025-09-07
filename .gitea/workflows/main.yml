@@ -4,6 +4,11 @@ on: [push]
 jobs:
   check-env:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      checks: write
+      pull-requests: write
     steps:
       - name: bash
         run: echo "Hello World"
@@ -21,9 +26,9 @@ jobs:
         run: ./mvnw test
 
       - name: Publish test report
-        uses: mikepenz/action-junit-report@v5
+        uses: EnricoMi/publish-unit-test-result-action@v2
         with:
-          report_paths: "**/target/surefire-reports/TEST-*.xml"
+          files: "**/target/surefire-reports/*.xml"
 
       - name: build with maven
         run: ./mvnw clean install
