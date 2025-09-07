@@ -26,9 +26,9 @@ jobs:
         run: ./mvnw test
 
       - name: Publish test report
-        uses: EnricoMi/publish-unit-test-result-action@v2
+        uses: mikepenz/action-junit-report@v5
         with:
-          files: "**/target/surefire-reports/*.xml"
+          report_paths: "**/target/surefire-reports/*.xml"
 
       - name: build with maven
         run: ./mvnw clean install
