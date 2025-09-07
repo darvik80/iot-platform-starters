@@ -2,18 +2,9 @@ name: main-action-test
 on: [push]
 
 jobs:
-  check-env:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: read
-      checks: write
-      pull-requests: write
+  prepare-env:
     steps:
-      - name: bash
-        run: echo "Hello World"
-
-      - name: Checkout code
+      - name: checkout code
         uses: actions/checkout@v4
 
       - name: setup java
@@ -22,6 +13,23 @@ jobs:
           java-version: '21'
           distribution: 'adopt'
 
+  build-java:
+    needs: prepare
+    steps:
+      - name: build with maven
+        run: ./mvnw clean install
+
+      - name: deploy with maven
+        run: ./mvnw deploy
+
+  run-tests:
+    needs: prepare
+    permissions:
+      contents: read
+      issues: read
+      checks: write
+      pull-requests: write
+    steps:
       - name: run tests
         run: ./mvnw test
 
@@ -30,17 +38,3 @@ jobs:
         with:
           commit: ${{github.event.workflow_run.head_sha}}
           report_paths: "**/target/surefire-reports/*.xml"
-
-      - name: build with maven
-        run: ./mvnw clean install
-
-      - name: deploy with maven
-        run: ./mvnw deploy
-
-      - name: upload result
-        uses: actions/upload-artifact@v3
-        with:
-          name: jar files
-          path: '**/target/*.jar'
-          retention-days: 1
-
