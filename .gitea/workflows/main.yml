@@ -25,12 +25,19 @@ jobs:
       - name: run tests
         run: ./mvnw test
 
-      - name: Publish test report
+      - name: publish test report
         uses: mikepenz/action-junit-report@v5
         with:
+          commit: ${{github.event.workflow_run.head_sha}}
           report_paths: "**/target/surefire-reports/*.xml"
 
       - name: build with maven
         run: ./mvnw clean install
 
+      - name: upload result
+        uses: actions/upload-artifact@v3
+        with:
+          name: jar files
+          path: '**/target/*.jar'
+          retention-days: 1
 
