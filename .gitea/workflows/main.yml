@@ -2,7 +2,7 @@ name: main-action-test
 on: [push]
 
 jobs:
-  prepare-env:
+  build-java:
     steps:
       - name: checkout code
         uses: actions/checkout@v4
@@ -13,11 +13,8 @@ jobs:
           java-version: '21'
           distribution: 'adopt'
 
-  build-java:
-    needs: prepare
-    steps:
       - name: build with maven
-        run: ./mvnw clean install
+        run: ./mvnw clean install -Dmaven.test.skip=true
 
       - name: deploy with maven
         run: ./mvnw deploy
@@ -30,6 +27,15 @@ jobs:
       checks: write
       pull-requests: write
     steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      - name: setup java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'adopt'
+
       - name: run tests
         run: ./mvnw test
 
