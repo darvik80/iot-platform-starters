@@ -3,12 +3,8 @@ on: [push]
 
 jobs:
   run-tests:
+    runs-on: ubuntu-latest
     needs: prepare
-    permissions:
-      contents: read
-      issues: read
-      checks: write
-      pull-requests: write
     steps:
       - name: checkout code
         uses: actions/checkout@v4
@@ -29,6 +25,8 @@ jobs:
           report_paths: "**/target/surefire-reports/*.xml"
 
   build-java:
+    runs-on: ubuntu-latest
+    needs: [ run-tests ]
     steps:
       - name: checkout code
         uses: actions/checkout@v4
