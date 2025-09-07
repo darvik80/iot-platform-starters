@@ -47,11 +47,11 @@
     <distributionManagement>
         <repository>
             <id>gitea</id>
-            <url>https://gitea.darvik.synology.me/api/packages/darvik/maven</url>
+            <url>https://gitea.darvik.synology.me:8443/api/packages/darvik/maven</url>
         </repository>
         <snapshotRepository>
             <id>gitea</id>
-            <url>https://gitea.darvik.synology.me/api/packages/darvik/maven</url>
+            <url>https://gitea.darvik.synology.me:8443/api/packages/darvik/maven</url>
         </snapshotRepository>
     </distributionManagement>
 </project>
