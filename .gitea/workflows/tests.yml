@@ -15,7 +15,7 @@ jobs:
           distribution: 'adopt'
 
       - name: check version
-        run: $(./mvnw help:evaluate -Dexpression=project.version -q -DforceStdout)
+        run: echo $(./mvnw help:evaluate -Dexpression=project.version -q -DforceStdout)
 
       - name: run tests
         run: ./mvnw test
