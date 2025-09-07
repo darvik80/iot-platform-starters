@@ -56,3 +56,4 @@ jobs:
           release_name: "Release v${{ steps.set_tag.outputs.new-tag }}"
           draft: false
           prerelease: false
+          token: ${{ secrets.MAVEN_ACCESS_TOKEN }}
