@@ -45,7 +45,7 @@ jobs:
       - name: configure maven settings
         run: |
           mkdir -p ~/.m2
-          echo "<settings><servers><server><id>gitea</id><configuration><httpHeaders><property><name>Authorization</name><value>token  ${{ secrets.MAVEN_ACCESS_TOKEN }}</value></property></httpHeaders></configuration></server></servers></settings>"
+          echo "<settings><servers><server><id>gitea</id><configuration><httpHeaders><property><name>Authorization</name><value>token  ${{ secrets.MAVEN_ACCESS_TOKEN }}</value></property></httpHeaders></configuration></server></servers></settings>" > ~/.m2/settings.xml
       - name: deploy with maven
         run: ./mvnw deploy
 
