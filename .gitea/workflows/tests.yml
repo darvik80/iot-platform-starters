@@ -8,10 +8,6 @@ jobs:
       checks: write
       pull-requests: write # only required if `comment: true` was enabled
     steps:
-      - name: Adding markdown
-        run: |
-          echo '### Hello world! ' >> $GITHUB_STEP_SUMMARY
-          cat $GITHUB_STEP_SUMMARY
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -32,11 +28,8 @@ jobs:
           token: ${{ secrets.MAVEN_ACCESS_TOKEN }}
 
       - name: JUnit Report
-        uses: dorny/test-reporter@v2
+        uses: dorny/test-reporter@v2.1.1
         with:
           name: JUNIT Tests            # Name of the check run which will be created
           path: "**/target/surefire-reports/*.xml"    # Path to test results
           reporter: java-junit       # Format of test results
-
-      - name: Adding markdown
-        run: cat $GITHUB_STEP_SUMMARY
