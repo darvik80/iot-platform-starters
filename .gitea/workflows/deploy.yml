@@ -51,6 +51,7 @@ jobs:
         uses: actions/create-release@v1
         env:
           GITEA_TOKEN: ${{ secrets.MAVEN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.MAVEN_ACCESS_TOKEN }}
         with:
           tag_name: ${{ steps.set_tag.outputs.new-tag }}
           release_name: "Release v${{ steps.set_tag.outputs.new-tag }}"
