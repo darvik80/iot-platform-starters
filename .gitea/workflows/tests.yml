@@ -8,6 +8,10 @@ jobs:
       checks: write
       pull-requests: write # only required if `comment: true` was enabled
     steps:
+      - name: Adding markdown
+        run: |
+          echo '### Hello world! ' >> $GITHUB_STEP_SUMMARY
+          cat $GITHUB_STEP_SUMMARY
       - name: Checkout code
         uses: actions/checkout@v4
 
