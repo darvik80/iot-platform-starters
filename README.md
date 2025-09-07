@@ -25,9 +25,3 @@ To build the project, use Maven:
 ```bash
 ./mvnw clean install
 ```
-
-## Лицензия / License
-
-Этот проект лицензирован по лицензии MIT - смотрите файл [LICENSE](LICENSE) для получения подробной информации.
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
