@@ -1,4 +1,6 @@
-![workflow](https://gitea.darvik.synology.me:8443/darvik/iot-platform-starters/actions/workflows/main.yml/badge.svg)
+![workflow](https://gitea.darvik.synology.me:8443/darvik/iot-platform-starters/actions/workflows/tests.yml/badge.svg)
+![workflow](https://gitea.darvik.synology.me:8443/darvik/iot-platform-starters/actions/workflows/build.yml/badge.svg)
+![workflow](https://gitea.darvik.synology.me:8443/darvik/iot-platform-starters/actions/workflows/deploy.yml/badge.svg)
 
 # IoT Platform Strters
 
