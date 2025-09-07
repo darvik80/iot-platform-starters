@@ -3,7 +3,7 @@ on: [push]
 
 jobs:
   check-env:
-    runs-on: ubuntu-latest
+    # runs-on: ubuntu-latest
     steps:
       - name: bash
         run: echo "Hello World"
