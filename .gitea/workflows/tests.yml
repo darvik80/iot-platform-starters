@@ -4,6 +4,9 @@ on: [push]
 jobs:
   run-tests:
     runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      pull-requests: write # only required if `comment: true` was enabled
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -22,3 +25,11 @@ jobs:
         with:
           commit: ${{github.event.workflow_run.head_sha}}
           report_paths: "**/target/surefire-reports/*.xml"
+          token: ${{ secrets.MAVEN_ACCESS_TOKEN }}
+
+      - name: JUnit Report
+        uses: dorny/test-reporter@v2.1.1
+        with:
+          name: JUNIT Tests            # Name of the check run which will be created
+          path: "**/target/surefire-reports/*.xml"    # Path to test results
+          reporter: java-junit       # Format of test results
