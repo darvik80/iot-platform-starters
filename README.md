@@ -2,7 +2,7 @@
 ![workflow](https://gitea.darvik.synology.me:8443/darvik/iot-platform-starters/actions/workflows/build.yml/badge.svg)
 ![workflow](https://gitea.darvik.synology.me:8443/darvik/iot-platform-starters/actions/workflows/deploy.yml/badge.svg)
 
-# IoT Platform Strters
+# IoT Platform Starters
 
 Этот проект содержит набор Spring Boot starter'ов для разработки IoT-приложений.
 
