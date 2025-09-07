@@ -23,7 +23,7 @@ jobs:
       - name: Publish test report
         uses: mikepenz/action-junit-report@v5
         with:
-          files: "iot-json-rpc-starter/target/surefire-reports/*.xml"
+          report_paths: "**/target/surefire-reports/TEST-*.xml"
 
       - name: build with maven
         run: ./mvnw clean install
