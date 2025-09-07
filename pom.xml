@@ -61,4 +61,5 @@
             <url>https://gitea.darvik.synology.me:8443/api/packages/darvik/maven</url>
         </snapshotRepository>
     </distributionManagement>
+
 </project>
