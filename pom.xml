@@ -11,7 +11,7 @@
     <packaging>pom</packaging>
     <groupId>xyz.crearts.iot</groupId>
     <artifactId>iot-platform-starters</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>iot-platform-starters</name>
     <description>iot-platform-starters</description>
 
@@ -28,6 +28,7 @@
         <tag/>
         <url/>
     </scm>
+
     <properties>
         <java.version>21</java.version>
     </properties>
