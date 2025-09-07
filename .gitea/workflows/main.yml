@@ -20,6 +20,11 @@ jobs:
       - name: run tests
         run: ./mvnw test
 
+      - name: Publish test report
+        uses: stefanbauer/maven-junit-report-action@v1
+        with:
+          files: "iot-json-rpc-starter/target/surefire-reports/*.xml"
+
       - name: build with maven
         run: ./mvnw clean install
 
