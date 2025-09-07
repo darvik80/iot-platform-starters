@@ -44,6 +44,12 @@
         <module>iot-json-rpc-starter</module>
     </modules>
 
+    <repositories>
+        <repository>
+            <id>gitea</id>
+            <url>https://gitea.darvik.synology.me:8443/api/packages/darvik/maven</url>
+        </repository>
+    </repositories>
     <distributionManagement>
         <repository>
             <id>gitea</id>
