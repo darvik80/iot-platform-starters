@@ -56,3 +56,45 @@ jsonrpc:
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 Этот проект лицензирован по лицензии MIT - смотрите файл [LICENSE](LICENSE) для получения подробной информации.
+
+```mermaid
+graph LR;
+    subgraph  triggers [Triggers]
+        event
+        cron
+        openapi
+    end
+    
+    subgraph  jobs [Jobs]
+        subgraph job1 
+           step1
+           step2
+           step3
+        end
+        subgraph job2 
+            step4
+        end
+        subgraph job3
+            step5
+            step6
+        end
+    end
+
+    subgraph  stages [Stages]
+        subgraph stage1
+            job1
+            jon2
+            job3
+        end
+        subgraph stage2
+            job4
+        end
+        subgraph stage3
+            job5
+            job6
+        end
+    end
+
+    triggers--->jobs
+    triggers--->stages
+```
