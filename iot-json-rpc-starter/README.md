@@ -66,35 +66,42 @@ graph LR;
     end
     
     subgraph  jobs [Jobs]
-        subgraph job1 
+        subgraph job1 [job 1]
            step1
            step2
            step3
         end
-        subgraph job2 
+        subgraph job2 [job 2]
             step4
         end
-        subgraph job3
+        subgraph job3 [job 3]
             step5
             step6
         end
     end
-
+    
     subgraph  stages [Stages]
         subgraph stage1
-            job1
-            jon2
-            job3
+            s-job1
+            s-jon2
+            s-job3
         end
         subgraph stage2
-            job4
+            s-job4
         end
         subgraph stage3
-            job5
-            job6
+            s-job5
+            s-job6
         end
     end
 
+    job1-->job2
+    job1-->job3
+    
+    stage1-->stage2
+    stage2-->stage3
+
     triggers--->jobs
     triggers--->stages
+
 ```
