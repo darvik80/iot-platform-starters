@@ -7,7 +7,7 @@ param (
     [string]$NEW_VERSION
 )
 
-$OLD_VERSION = & mvn help:evaluate -Dexpression=project.version -q -DforceStdout
+$OLD_VERSION = & mvn help:evaluate -Dexpression="project.version" -q -DforceStdout
 
 if ([string]::IsNullOrEmpty($NEW_VERSION)) {
     Write-Error "Please specify the new version."

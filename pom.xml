@@ -11,7 +11,7 @@
     <packaging>pom</packaging>
     <groupId>xyz.crearts.iot</groupId>
     <artifactId>iot-platform-starters</artifactId>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <name>iot-platform-starters</name>
     <description>iot-platform-starters</description>
 
@@ -62,4 +62,31 @@
         </snapshotRepository>
     </distributionManagement>
 
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>versions-maven-plugin</artifactId>
+                    <version>2.19.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>versions-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>versions-maven-plugin</artifactId>
+                <version>2.19.0</version>
+            </plugin>
+        </plugins>
+    </reporting>
 </project>
